@@ -1,0 +1,24 @@
+<style>
+body { background-color: black }
+video { max-width: 30vw; max-height: 40vh; display: inline }
+</style>
+<body><script>
+const video = bubblegum();
+
+let interval = setInterval(() =>
+  video.play()
+    .then(() => {
+      clearInterval(interval);
+      setInterval(() => bubblegum().play(), 2000);
+    })
+    .catch(() => null),
+250);
+
+function bubblegum() {
+  const video = document.createElement("video");
+  video.src = "https://jej.lol/posts/39377.mp4";
+  document.body.append(video);
+  video.addEventListener("ended", () => video.remove());
+  return video;
+}
+</script></body>
